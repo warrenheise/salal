@@ -1,72 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>salal – A Cozy Wildlife Game</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'none'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Salal – A Cozy Wildlife Game</title>
+  <meta name="description" content="A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island. Coming to iPhone, Android and Steam.">
+  <link rel="canonical" href="https://salalgame.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1B352E">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:site_name" content="Salal">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:url" content="https://salalgame.com/">
+  <meta property="og:title" content="Salal – A Cozy Wildlife Game">
+  <meta property="og:description" content="Discover and document wildlife in the old-growth rainforest of Vancouver Island. Coming to iPhone, Android and Steam.">
+  <meta property="og:image" content="https://salalgame.com/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Salal logo beside a varied thrush on a branch in a rainforest clearing">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "@id": "https://salalgame.com/#game", "name": "Salal", "url": "https://salalgame.com/", "description": "A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island. Coming to iPhone, Android and Steam.", "image": "https://salalgame.com/img/social.png", "genre": ["Casual", "Simulation"], "gamePlatform": ["iOS", "Android", "PC"], "inLanguage": "en", "publisher": {"@id": "https://impostorsyndromeinteractive.com/#organization"}, "author": {"@id": "https://impostorsyndromeinteractive.com/#organization"}, "sameAs": ["https://www.instagram.com/salalgame/"]}, {"@type": "Organization", "@id": "https://impostorsyndromeinteractive.com/#organization", "name": "Impostor Syndrome", "legalName": "Impostor Syndrome Interactive Inc.", "url": "https://impostorsyndromeinteractive.com/", "logo": "https://impostorsyndromeinteractive.com/img/apple-touch-icon.png", "address": {"@type": "PostalAddress", "addressRegion": "BC", "addressCountry": "CA"}}, {"@type": "WebSite", "@id": "https://salalgame.com/#website", "url": "https://salalgame.com/", "name": "Salal", "publisher": {"@id": "https://impostorsyndromeinteractive.com/#organization"}}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      background: #095940;
-      background: linear-gradient(323deg, rgba(9, 89, 64, 1) 0%, rgba(117, 199, 87, 1) 67%, rgba(221, 255, 171, 1) 100%);
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      background-size: cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    @font-face { font-family: "Wild Pines Park"; src: url("fonts/WildPinesPark-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Naturalist"; src: url("fonts/Naturalist-Regular.woff2") format("woff2"); font-display: swap; }
+    :root {
+      /* the paper field guide mock (Salal-3D/review/ui_fieldguide_v1) */
+      --paper: #F3E9CF;
+      --card: #FBF5E3;
+      --ink: #1D3527;
+      --ink2: #3F5446;
+      --rust: #A8432A;
+      --mustard: #D99F2B;
+      --rule: #9FB9BF;
+      /* the game's dark green */
+      --night: #25453C;
+      --night-deep: #1B352E;
+      --logo: #F6F0AD;
+      --polaroid: #FAF7EB;
     }
-    .container {
-      padding: 2rem;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--night);
+      color: var(--card);
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .logo {
-      max-width: 200px;
-      width: 100%;
-      margin-bottom: 1.5rem;
+    h1, h2, h3 { font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; }
+    .script { font-family: "Naturalist", cursive; color: var(--rust); font-size: 1.6rem; line-height: 1.1; margin: 0; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .kicker {
+      font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 10px;
     }
-    .description {
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-      color: white;
+
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .logo { width: 240px; margin-bottom: 28px; }
+    h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.08; margin: 0 0 18px; color: var(--mustard); }
+    .lede { font-size: 1.15rem; margin: 0 0 28px; max-width: 34ch; }
+    .hero .kicker { color: var(--card); opacity: .8; }
+    .platforms { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .platforms li {
+      font-family: "Hanken Grotesk", sans-serif; font-weight: 800; font-size: 0.9rem;
+      padding: 8px 16px; border-radius: 20px 10px 10px 20px; background: var(--card); color: var(--ink);
+      box-shadow: 0 2px 8px rgba(10,25,15,.35);
     }
-    .email {
-      color: #eaffd0;
-      font-size: 1rem;
+    .phone {
+      justify-self: center; width: 100%; max-width: 330px; aspect-ratio: 780 / 1691;
+      border-radius: 34px; border: 6px solid var(--mustard); overflow: hidden; background: #000;
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
     }
-    .email a {
-      color: inherit;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
+    .phone img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* How it plays: a paper sheet */
+    .how {
+      position: relative; color: var(--ink); padding: 64px 0;
+      background: var(--paper) url("img/grain.png") repeat; background-size: 128px;
+      border-radius: 26px 26px 0 0;
     }
-    .email a:hover {
-      opacity: 0.8;
-      text-decoration: underline;
+    .how .kicker { color: var(--rust); text-align: center; }
+    .how h2 { font-size: clamp(1.8rem, 3.8vw, 2.5rem); margin: 0 0 8px; text-align: center; color: var(--ink); line-height: 1.15; }
+    .how .rule { height: 1.5px; background: var(--ink); max-width: 120px; margin: 18px auto 36px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step {
+      position: relative; background: var(--card); border-radius: 14px; padding: 26px 24px 24px;
+      box-shadow: 0 1px 0 rgba(29,53,39,.12), 0 2px 6px rgba(29,53,39,.08);
     }
-    @media (max-width: 500px) {
-      .description {
-        font-size: 1rem;
+    .step .icon {
+      display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+      background: var(--ink); margin-bottom: 16px;
+    }
+    .step .icon img { width: 32px; height: 32px; }
+    .step .kicker { text-align: left; margin-bottom: 4px; }
+    .step h3 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.2; color: var(--ink); }
+    .step p { margin: 0; color: var(--ink2); padding-top: 10px; border-top: 1px solid var(--rule); }
+    .native { text-align: center; margin: 36px auto 0; max-width: 46ch; color: var(--ink2); font-weight: 700; }
+
+    /* Gallery: polaroids */
+    .gallery { padding: 64px 0 56px; }
+    .gallery .kicker { color: var(--mustard); text-align: center; }
+    .gallery h2 { font-size: clamp(1.8rem, 3.8vw, 2.5rem); margin: 0 0 32px; text-align: center; color: var(--card); line-height: 1.15; }
+    .polaroids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; max-width: 900px; margin: 0 auto; }
+    .polaroid {
+      background: var(--polaroid); padding: 12px 12px 0; border-radius: 4px; margin: 0;
+      box-shadow: 0 14px 30px rgba(0,0,0,.3);
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
+    .polaroid img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+    .polaroid figcaption { color: var(--rust); text-align: center; padding: 8px 4px 12px; font-family: "Naturalist", cursive; font-size: 1.45rem; line-height: 1.1; }
+    .swipe { display: none; text-align: center; font-size: 0.9rem; opacity: .75; margin: 4px 0 0; }
+
+    /* Scenery strip */
+    .strip { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; border-top: 6px solid var(--mustard); border-bottom: 6px solid var(--mustard); }
+
+    /* Footer */
+    footer { background: var(--night-deep); padding: 48px 0 56px; text-align: center; }
+    .berry { width: 120px; margin: 0 auto 18px; }
+    .by { font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: .75; margin: 0 0 14px; }
+    .studio { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 28px; text-decoration: none; }
+    .studio .mark { height: 56px; width: auto; }
+    .studio .word { height: 30px; width: auto; }
+    @media (max-width: 420px) { .studio .mark { height: 46px; } .studio .word { height: 24px; } }
+    .social { display: flex; justify-content: center; gap: 14px; margin: 0 0 24px; }
+    .social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--card); }
+    .social a:hover { background: var(--mustard); }
+    .social svg { width: 24px; height: 24px; fill: var(--ink); }
+    .contact { margin: 0 0 24px; }
+    .contact a { text-decoration: none; border-bottom: 1px solid rgba(251,245,227,.5); }
+    .legal { font-size: 0.85rem; opacity: .7; margin: 0; }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .logo { margin: 0 auto 24px; width: 200px; }
+      .lede { margin-left: auto; margin-right: auto; }
+      .platforms { justify-content: center; }
+      .steps { grid-template-columns: 1fr; }
+      .polaroids {
+        grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
+        overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 24px 24px; margin: 0 -24px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
       }
-      .email {
-        font-size: 0.9rem;
-      }
+      .polaroids::-webkit-scrollbar { display: none; }
+      .polaroid { scroll-snap-align: center; }
+      .swipe { display: block; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      .wrap { padding: 0 16px; }
+      .polaroids { padding: 12px 16px 24px; margin: 0 -16px; }
+      .hero { padding: 36px 0 48px; }
+      .how, .gallery { padding: 48px 0; }
+      .strip { height: 170px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <img src="logo_salal.png" alt="Salal logo" class="logo" />
-    <div class="description">
-      A cozy game about discovering and documenting wildlife in<br />
-      a lush Pacific Northwest sanctuary.
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="img/logo_salal_cream.png" alt="Salal">
+        <h1>A quiet forest.<br>Curious visitors.</h1>
+        <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
+        <p class="kicker">Coming soon to</p>
+        <ul class="platforms">
+          <li>iPhone</li>
+          <li>Android</li>
+          <li>Steam</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="img/hero_thrush_deer.jpg" alt="A varied thrush on a branch and a black-tailed deer in the forest clearing"></div>
     </div>
-    <div class="email">
-      <a href="mailto:info@salalgame.com">info@salalgame.com</a>
+  </header>
+
+  <section class="how">
+    <div class="wrap">
+      <p class="kicker">Vol. I · Vancouver Island</p>
+      <h2>How it plays</h2>
+      <p class="script" style="text-align:center">a clearing of your own</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="icon"><img src="img/icon_sprout.png" alt=""></div>
+          <p class="kicker">Step 1</p>
+          <h3>Set up the clearing</h3>
+          <p>Fill the berry bush and place mossy logs, stones and wildflowers.</p>
+        </div>
+        <div class="step">
+          <div class="icon"><img src="img/icon_moon.png" alt=""></div>
+          <p class="kicker">Step 2</p>
+          <h3>Close the app</h3>
+          <p>Animals visit while you're away, by day, in the rain and at night.</p>
+        </div>
+        <div class="step">
+          <div class="icon"><img src="img/icon_camera.png" alt=""></div>
+          <p class="kicker">Step 3</p>
+          <h3>Come back and document</h3>
+          <p>Photograph your visitors, collect their gifts and fill your field guide.</p>
+        </div>
+      </div>
+      <p class="native">Inspired by the real plants and animals of Vancouver Island’s rainforest.</p>
     </div>
-  </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <p class="kicker">Plates from the field guide</p>
+      <h2>Who's been visiting</h2>
+      <div class="polaroids">
+        <figure class="polaroid"><img src="img/polaroid_thrush.jpg" alt="A varied thrush on a branch" loading="lazy"><figcaption>Varied Thrush</figcaption></figure>
+        <figure class="polaroid"><img src="img/polaroid_raccoon_moon.jpg" alt="A raccoon by moonlight" loading="lazy"><figcaption>Raccoon by moonlight</figcaption></figure>
+        <figure class="polaroid"><img src="img/polaroid_woodpecker.jpg" alt="A pileated woodpecker on a tree trunk" loading="lazy"><figcaption>Pileated Woodpecker</figcaption></figure>
+        <figure class="polaroid"><img src="img/polaroid_rain.jpg" alt="A black-tailed deer in the rain" loading="lazy"><figcaption>Deer in the rain</figcaption></figure>
+      </div>
+      <p class="swipe">Swipe for more</p>
+    </div>
+  </section>
+
+  <div class="strip" role="img" aria-label="The forest floor by the creek"></div>
+
+  <footer>
+    <div class="wrap">
+      <img class="berry" src="img/icon_salal.png" alt="A sprig of salal berries">
+      <p class="by">A game by</p>
+      <a class="studio" href="https://impostorsyndromeinteractive.com" aria-label="Impostor Syndrome">
+        <img class="mark" src="img/is_mark.svg" alt="">
+        <img class="word" src="img/is_wordmark_line.svg" alt="Impostor Syndrome">
+      </a>
+      <div class="social">
+        <a href="https://www.instagram.com/salalgame/" aria-label="Salal on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      </div>
+      <p class="contact"><a href="mailto:info@salalgame.com">info@salalgame.com</a></p>
+      <p class="legal">© 2026 Impostor Syndrome Interactive Inc. · Screenshots from the game in development.</p>
+    </div>
+  </footer>
 </body>
 </html>
