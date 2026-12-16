@@ -73,12 +73,12 @@
     .logo { width: 240px; margin-bottom: 28px; }
     h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.08; margin: 0 0 18px; color: var(--mustard); }
     .lede { font-size: 1.15rem; margin: 0 0 28px; max-width: 34ch; }
-    .hero .kicker { color: var(--card); opacity: .8; }
-    .platforms li + li::before { content: "·"; margin-right: 12px; color: var(--mustard); }
-    .platforms { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .hero .kicker { color: var(--mustard); }
+        .platforms { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
     .platforms li {
-      font-family: "Hanken Grotesk", sans-serif; font-weight: 800; font-size: 1.15rem;
-      color: var(--card);
+      font-family: "Hanken Grotesk", sans-serif; font-weight: 800; font-size: 0.9rem;
+      padding: 8px 16px; border-radius: 10px; background: var(--card); color: var(--ink);
+      box-shadow: 0 2px 8px rgba(10,25,15,.35);
     }
     .newslink { display: inline-block; margin-top: 22px; color: var(--logo); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--mustard); }
     .newslink::after { content: " \2193"; }
@@ -105,7 +105,7 @@
     }
     .step .icon {
       display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
-      background: var(--ink); margin-bottom: 16px;
+      background: var(--mustard); margin-bottom: 16px;
     }
     .step .icon img { width: 32px; height: 32px; }
     .step .kicker { text-align: left; margin-bottom: 4px; }
@@ -124,12 +124,12 @@
     }
     .polaroid:nth-child(odd) { transform: rotate(-2deg); }
     .polaroid:nth-child(even) { transform: rotate(1.6deg); }
-    .polaroid img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+    .polaroid img { aspect-ratio: 1; width: 100%; object-fit: cover; }
     .polaroid figcaption { color: var(--rust); text-align: center; padding: 8px 4px 12px; font-family: "Naturalist", cursive; font-size: 1.45rem; line-height: 1.1; }
     .swipe { display: none; text-align: center; font-size: 0.9rem; opacity: .75; margin: 4px 0 0; }
 
     /* Scenery strip */
-    .strip { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; border-top: 6px solid var(--mustard); border-bottom: 6px solid var(--mustard); }
+    .strip { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; }
 
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     /* Mailing list */
@@ -208,7 +208,7 @@
   <header class="hero">
     <div class="wrap">
       <div>
-        <img class="logo" src="img/logo_salal_cream.png" alt="Salal">
+        <img class="logo" src="img/logo_salal_paper.png" alt="Salal">
         <h1>A quiet forest.<br>Curious visitors.</h1>
         <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
         <p class="kicker">Coming soon to</p>
