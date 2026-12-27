@@ -67,8 +67,16 @@
       letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 10px;
     }
 
+    /* Top bar: same as on the News pages */
+    .bar { max-width: 1040px; }
+    .nav { display: flex; align-items: flex-start; justify-content: space-between; padding: 12px 0; }
+    .nav ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; font-weight: 700; font-size: 16px; }
+    .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .nav li a:hover { color: var(--mustard); }
+    .nav li a[aria-current] { color: var(--mustard); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
     /* Hero */
-    .hero { padding: 48px 0 64px; }
+    .hero { padding: 12px 0 64px; }
     .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
     .logo { width: 240px; margin-bottom: 28px; }
     h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.08; margin: 0 0 18px; color: var(--mustard); }
@@ -82,8 +90,6 @@
     }
     .newslink { display: inline-block; margin-top: 22px; color: var(--logo); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--mustard); }
     .newslink::after { content: " \2193"; }
-    .newslink.news2 { margin-left: 18px; }
-    .newslink.news2::after { content: " \2192"; }
     .phone {
       justify-self: center; width: 100%; max-width: 330px; aspect-ratio: 780 / 1691;
       border-radius: 34px; border: 6px solid var(--mustard); overflow: hidden; background: #000;
@@ -202,13 +208,18 @@
       body { font-size: 17px; }
       .wrap { padding: 0 16px; }
       .polaroids { padding: 12px 16px 24px; margin: 0 -16px; }
-      .hero { padding: 36px 0 48px; }
+      .hero { padding: 0 0 48px; }
       .how, .gallery { padding: 48px 0; }
       .strip { height: 170px; }
     }
   </style>
 </head>
 <body>
+  <div class="wrap bar">
+    <nav class="nav" aria-label="Site">
+      <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="news/">News</a></li></ul>
+    </nav>
+  </div>
   <header class="hero">
     <div class="wrap">
       <div>
@@ -222,7 +233,6 @@
           <li>Steam</li>
         </ul>
         <a class="newslink" href="#news">Get launch news</a>
-        <a class="newslink news2" href="news/">Read the news</a>
       </div>
       <div class="phone"><img src="img/hero_thrush_deer.jpg" alt="A varied thrush on a branch and a black-tailed deer in the forest clearing"></div>
     </div>
