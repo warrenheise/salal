@@ -19,7 +19,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; text-wrap: balance; color: var(--ink); }
 
 /* The margins: the clearing out of focus, still while the page scrolls */
-body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--night) url("../img/journal/forest.jpg") center / cover no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--night) url("../img/journal/forest_sharp.webp") center / cover no-repeat; }
 
 /* Top bar: as wide as the sheet, like the game's own */
 .bar { max-width: var(--sheet); margin: 0 auto; padding: 20px 0 18px; }
