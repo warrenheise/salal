@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Salal">
   <meta property="og:title" content="News">
   <meta property="og:description" content="News from Salal, a cozy wildlife game set in Vancouver Island&#x27;s rainforest.">
-  <meta property="og:image" content="https://salalgame.com/img/news/visitors_thrush.jpg">
+  <meta property="og:image" content="https://salalgame.com/img/news/music_dawn.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,7 @@
     .small { display: flex; gap: 20px; align-items: center; padding: 14px; text-decoration: none; }
     .small img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; flex: none; }
     .small b { display: block; font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; font-size: 1.25rem; line-height: 1.15; margin-top: 4px; }
+    .small:last-child:nth-child(even) { grid-column: 1 / -1; }
     .small span { font-size: .9rem; color: var(--ink2); }
     .small:hover b { color: var(--rust-deep); }
     @media (max-width: 860px) { .posts { grid-template-columns: 1fr; gap: 16px; } .feature { grid-template-columns: 1fr; } .feature .im { height: auto; min-height: 0; aspect-ratio: 7 / 4; } .feature .t { padding: 22px 22px 26px; } .small img { width: 92px; height: 92px; } }
@@ -59,14 +60,15 @@
     <p class="script">From the clearing</p></div></div>
     <div class="posts">
     <article class="card feature">
-      <img class="im" src="../img/news/visitors_thrush.jpg" alt="A varied thrush on a branch in the forest clearing">
+      <img class="im" src="../img/news/music_dawn.jpg" alt="A black-tailed deer by the creek at dawn">
       <div class="t">
         <p class="kick"><time datetime="2026-12-26">Dec 26, 2026</time></p>
-        <h2>Visitors to the clearing</h2>
-        <p class="s">A few of the animals you can meet in Salal: Steller&#x27;s jay, varied thrush, black-tailed deer, black bear and chestnut-backed chickadee.</p>
-        <a class="btn" href="visitors-to-the-clearing.html">Read</a>
+        <h2>Music by Nate Schmold</h2>
+        <p class="s">The music in Salal is by Nate Schmold, another game developer and musician on Vancouver Island.</p>
+        <a class="btn" href="music-by-nate-schmold.html">Read</a>
       </div>
     </article>
+    <a class="card small" href="visitors-to-the-clearing.html"><img src="../img/news/visitors_thrush.jpg" alt=""><div><span>Dec 26, 2026</span><b>Visitors to the clearing</b></div></a>
     <a class="card small" href="small-life-in-the-clearing.html"><img src="../img/news/small_life_bees.jpg" alt=""><div><span>Dec 26, 2026</span><b>Small life in the clearing</b></div></a>
     <a class="card small" href="hi-im-warren.html"><img src="../img/news/warren.jpg" alt=""><div><span>Dec 26, 2026</span><b>Hi, I&rsquo;m Warren</b></div></a>
     </div>
