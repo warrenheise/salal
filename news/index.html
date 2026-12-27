@@ -17,62 +17,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/journal.css">
   <style>
-    @font-face { font-family: "Wild Pines Park"; src: url("../fonts/WildPinesPark-Regular.woff2") format("woff2"); font-display: swap; }
-    @font-face { font-family: "Naturalist"; src: url("../fonts/Naturalist-Regular.woff2") format("woff2"); font-display: swap; }
-    :root { --paper: #F3E9CF; --card: #FBF5E3; --journal: #FEEDC1; --ink: #1D3527; --ink2: #3F5446; --rust: #A8432A; --mustard: #D99F2B; --night: #25453C; --night-deep: #1B352E; --logo: #F6F0AD; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body { background: var(--night); color: var(--card); font-family: "Hanken Grotesk", system-ui, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-    .bar { max-width: 1040px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-    .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
-    .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-    .nav li a:hover { color: var(--mustard); }
-    .nav li a[aria-current] { color: var(--mustard); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-    .nav .home img { height: 34px; width: auto; }
-    h1, h2, h3 { font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; text-wrap: balance; }
-    h1 { color: var(--mustard); font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1.05; margin: 12px 0 4px; }
-    .lead { font-family: "Naturalist", cursive; color: var(--logo); font-size: 1.6rem; margin: 0 0 26px; line-height: 1.1; }
-    .card { background: var(--card); color: var(--ink); border-radius: 18px; overflow: hidden; }
-    .kick { font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); margin: 0; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 24px; background: var(--ink); color: var(--logo); font-family: "Wild Pines Park", Georgia, serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; font-size: 1.05rem; }
-    .btn.line { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
-    .btn.mu { background: var(--mustard); color: var(--ink); }
-    .btn:hover { background: var(--rust); color: var(--card); border-color: var(--rust); }
-    .signup { margin: 32px 0 0; border: 2px dashed var(--mustard); border-radius: 18px; padding: 24px; }
-    .signup h2 { color: var(--mustard); font-size: 1.6rem; margin: 0 0 6px; line-height: 1.1; }
-    .signup p { margin: 0 0 16px; font-size: 1rem; }
-    footer { margin-top: 56px; background: var(--night-deep); padding: 32px 0 40px; text-align: center; font-size: .85rem; }
-    footer p { margin: 0 0 6px; opacity: .75; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.3rem); line-height: 1.04; margin: 0 0 4px; }
+    .signup { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin: 40px 0 0; border: 2px dashed var(--ink2); border-radius: 14px; padding: 24px 28px; }
+    .signup h2 { font-size: 1.6rem; margin: 0 0 4px; line-height: 1.1; }
+    .signup p { margin: 0; }
+    .signup .btn { flex: none; }
+    footer { font-size: .85rem; padding: 32px 24px 40px; }
+    footer p { margin: 0 0 6px; opacity: .85; }
     footer a { text-decoration: none; border-bottom: 1px solid rgba(251,245,227,.5); }
-    @media (max-width: 560px) { body { font-size: 17px; } .wrap { padding: 0 16px; } }
-    .feature .im { width: 100%; aspect-ratio: 7 / 4; object-fit: cover; }
-    .feature .t { padding: 20px 22px 24px; }
-    .feature h2 { font-size: clamp(1.6rem, 4.5vw, 2rem); line-height: 1.08; margin: 6px 0 10px; color: var(--ink); }
-    .feature p.s { margin: 0 0 18px; color: var(--ink2); }
-    .small { display: flex; gap: 16px; align-items: center; padding: 12px; margin-top: 14px; text-decoration: none; }
-    .small img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; }
-    .small .d {}
-    .small b { display: block; font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
-    .small span { font-size: .85rem; color: var(--ink2); }
-    .small:hover { outline: 3px solid var(--mustard); }
+    @media (max-width: 700px) { .signup { display: block; padding: 22px 20px; } .signup .btn { margin-top: 16px; } }
+    .lead { margin: 0 0 32px; }
+    .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; overflow: hidden; }
+    .feature .im { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+    .feature .t { padding: 32px 36px; }
+    .feature h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.06; margin: 8px 0 12px; }
+    .feature p.s { margin: 0 0 24px; color: var(--ink2); }
+    .small { display: flex; gap: 20px; align-items: center; padding: 14px; text-decoration: none; }
+    .small img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; flex: none; }
+    .small b { display: block; font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; font-size: 1.25rem; line-height: 1.15; margin-top: 4px; }
+    .small span { font-size: .9rem; color: var(--ink2); }
+    .small:hover b { color: var(--rust-deep); }
+    @media (max-width: 860px) { .posts { grid-template-columns: 1fr; gap: 16px; } .feature { grid-template-columns: 1fr; } .feature .im { height: auto; min-height: 0; aspect-ratio: 7 / 4; } .feature .t { padding: 22px 22px 26px; } .small img { width: 92px; height: 92px; } }
 
   </style>
 </head>
 <body>
-  <div class="wrap bar">
+  <div class="bar">
     <nav class="nav" aria-label="Site">
       <a class="home" href="../"><img src="../img/logo_salal_line.png" width="825" height="232" alt="Salal home"></a>
       <ul><li><a href="../">Home</a></li><li><a href="../news/" aria-current="page">News</a></li></ul>
     </nav>
   </div>
-  <div class="wrap">
+  <main class="sheet">
     <h1>News</h1>
-    <p class="lead">From the clearing</p>
+    <p class="script lead">From the clearing</p>
+    <div class="posts">
     <article class="card feature">
       <img class="im" src="../img/news/visitors_thrush.jpg" alt="A varied thrush on a branch in the forest clearing">
       <div class="t">
@@ -84,12 +66,13 @@
     </article>
     <a class="card small" href="small-life-in-the-clearing.html"><img src="../img/news/small_life_bees.jpg" alt=""><div><span>Dec 26, 2026</span><b>Small life in the clearing</b></div></a>
     <a class="card small" href="hi-im-warren.html"><img src="../img/news/warren.jpg" alt=""><div><span>Dec 26, 2026</span><b>Hi, I&rsquo;m Warren</b></div></a>
+    </div>
     <section class="signup">
-      <h2>Get this in your inbox</h2>
-      <p>Each post here also goes out as a short email. Only real news, never spam.</p>
-      <a class="btn mu" href="../#news">Sign up</a>
+      <div><h2>Get this in your inbox</h2>
+      <p>Each post here also goes out as a short email. Only real news, never spam.</p></div>
+      <a class="btn" href="../#news">Sign up</a>
     </section>
-  </div>
+  </main>
   <footer>
     <p>© 2026 Impostor Syndrome Interactive Inc. · Screenshots from the game in development.</p>
     <p><a href="../privacy.html">Privacy</a> · <a href="mailto:info@salalgame.com">info@salalgame.com</a></p>

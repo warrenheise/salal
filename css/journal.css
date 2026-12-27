@@ -1,0 +1,68 @@
+/* Salal: the field journal look from the game. A weathered paper sheet over the forest. Used by every page. */
+@font-face { font-family: "Wild Pines Park"; src: url("../fonts/WildPinesPark-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Naturalist"; src: url("../fonts/Naturalist-Regular.woff2") format("woff2"); font-display: swap; }
+:root {
+  --paper: #D4BF94; --card: #FFF2D6; --print: #FFF8DE;
+  --ink: #1C3526; --ink2: #35493C; --rust: #A8432A; --rust-deep: #7D2D19; --mustard: #D99F2B; --edge: #BCA474;
+  --night: #25453C; --night-deep: #1B352E; --logo: #F6F0AD;
+  --sheet: 1120px; --pad: 72px;
+  --lift: 0 2px 3px rgba(72,48,16,.16), 0 7px 16px rgba(72,48,16,.17);
+}
+* { box-sizing: border-box; }
+html { background: var(--night); overflow-x: clip; }
+html, body { margin: 0; padding: 0; }
+body { color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--mustard); color: var(--ink); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--rust-deep); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; text-wrap: balance; color: var(--ink); }
+
+/* The margins: the clearing out of focus, still while the page scrolls */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--night) url("../img/journal/forest.jpg") center / cover no-repeat; }
+
+/* Top bar: as wide as the sheet, like the game's own */
+.bar { max-width: var(--sheet); margin: 0 auto; padding: 20px 0 18px; }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 6px 28px 6px 14px; border-radius: 30px; background: rgba(27,53,46,.93); color: var(--card); box-shadow: 0 6px 18px rgba(10,20,12,.28); }
+.nav .home img { height: 34px; width: auto; }
+.nav .home { padding: 7px 8px; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
+.nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.nav li a:hover { color: var(--mustard); }
+.nav li a[aria-current] { color: var(--mustard); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav a:focus-visible { outline-color: var(--mustard); }
+
+/* The sheet. The picture has 32 px of shadow on each side and the torn edges in it */
+.sheet { position: relative; max-width: var(--sheet); margin: 0 auto; padding: 72px var(--pad) 96px; }
+.sheet::before { content: ""; position: absolute; z-index: -1; inset: -14px -32px -10px; padding: 60px 0 40px;
+  background:
+    url("../img/journal/paper_top.webp") top center / 1184px 60px no-repeat border-box,
+    url("../img/journal/paper_bottom.webp") bottom center / 1184px 130px no-repeat border-box,
+    url("../img/journal/paper.webp") top center / 1184px 1500px repeat-y content-box content-box; }
+@media (max-width: 1183px) { :root { --pad: 48px; } .bar { padding-left: 24px; padding-right: 24px; }
+  .sheet { margin: 0 24px; }
+  .sheet::before { background-size: calc(100% + 0px) 60px, calc(100% + 0px) 130px, 100% auto; } }
+
+.rule { height: 6px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.kick { font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rust-deep); margin: 0; }
+.script { font-family: "Naturalist", cursive; color: var(--rust-deep); font-size: 1.75rem; line-height: 1.1; margin: 0; }
+.card { background: var(--card) url("../img/journal/card.webp"); color: var(--ink); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(188,164,116,.35), inset 0 0 16px rgba(188,164,116,.32), var(--lift); }
+.print { background: var(--print); padding: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(120,92,44,.28), var(--lift); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 12px; background: var(--ink); color: var(--card); font-family: "Wild Pines Park", Georgia, serif; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--rust); }
+
+footer { margin-top: 56px; background: var(--night-deep); color: var(--card); padding: 48px 24px 56px; text-align: center; }
+footer a:focus-visible { outline-color: var(--mustard); }
+
+@media (max-width: 700px) {
+  :root { --pad: 20px; }
+  body { font-size: 17px; }
+  .bar { padding: 14px 12px 14px; }
+  .nav { min-height: 56px; padding: 4px 20px 4px 8px; border-radius: 28px; }
+  .nav ul { gap: 22px; }
+  .sheet { margin: 0; padding-top: 48px; padding-bottom: 72px; }
+  .sheet::before { inset: -14px 0 -10px; background-size: 860px 60px, 860px 130px, 860px auto; }
+  footer { margin-top: 40px; }
+}
+/* Margins B: plain forest green with the game's map lines */
+.green body::before { background: url("../img/journal/contour_green.webp") right -260px top -60px / 1015px auto no-repeat, url("../img/journal/contour_green.webp") left -330px bottom -80px / 1015px auto no-repeat, var(--night); }

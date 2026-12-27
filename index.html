@@ -28,237 +28,141 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/journal.css">
   <style>
-    @font-face { font-family: "Wild Pines Park"; src: url("fonts/WildPinesPark-Regular.woff2") format("woff2"); font-display: swap; }
-    @font-face { font-family: "Naturalist"; src: url("fonts/Naturalist-Regular.woff2") format("woff2"); font-display: swap; }
-    :root {
-      /* the paper field guide mock (Salal-3D/review/ui_fieldguide_v1) */
-      --paper: #F3E9CF;
-      --card: #FBF5E3;
-      --ink: #1D3527;
-      --ink2: #3F5446;
-      --rust: #A8432A;
-      --mustard: #D99F2B;
-      --rule: #9FB9BF;
-      /* the game's dark green */
-      --night: #25453C;
-      --night-deep: #1B352E;
-      --logo: #F6F0AD;
-      --polaroid: #FAF7EB;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      background: var(--night);
-      color: var(--card);
-      font-family: "Hanken Grotesk", system-ui, sans-serif;
-      font-weight: 500;
-      font-size: 18px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 { text-wrap: balance; font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; }
-    .script { font-family: "Naturalist", cursive; color: var(--rust); font-size: 1.6rem; line-height: 1.1; margin: 0; }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    .kicker {
-      font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 0.78rem;
-      letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 10px;
-    }
-
-    /* Top bar: same as on the News pages */
-    .bar { max-width: 1040px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-    .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
-    .nav .home img { height: 34px; width: auto; }
-    .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-    .nav li a:hover { color: var(--mustard); }
-    .nav li a[aria-current] { color: var(--mustard); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-
     /* Hero */
-    .hero { padding: 12px 0 64px; }
-    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.08; margin: 0 0 18px; color: var(--mustard); }
-    .lede { font-size: 1.15rem; margin: 0 0 28px; max-width: 34ch; }
-    .hero .kicker { color: var(--mustard); }
-        .platforms { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .platforms li {
-      font-family: "Hanken Grotesk", sans-serif; font-weight: 800; font-size: 0.9rem;
-      padding: 8px 16px; border-radius: 10px; background: var(--card); color: var(--ink);
-      box-shadow: 0 2px 8px rgba(10,25,15,.35);
-    }
-    .newslink { display: inline-block; margin-top: 22px; color: var(--logo); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--mustard); }
+    .hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-bottom: 72px; }
+    .hero::before { content: ""; position: absolute; z-index: -1; top: -72px; right: calc(-1 * var(--pad)); width: 760px; max-width: 100vw; aspect-ratio: 1015 / 528; background: url("img/journal/contour.webp") right top / contain no-repeat; }
+    h1 { font-size: clamp(1.95rem, 4.2vw, 2.95rem); line-height: 1.06; margin: 0 0 22px; }
+    .lede { font-size: 1.25rem; margin: 0 0 32px; max-width: 32ch; }
+    .hero .kick { margin-bottom: 12px; }
+    .platforms { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .platforms li { font-weight: 800; font-size: .95rem; padding: 9px 18px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(188,164,116,.45), 0 2px 5px rgba(72,48,16,.18); }
+    .newslink { display: inline-block; margin-top: 28px; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--rust); }
+    .newslink:hover { color: var(--rust-deep); }
     .newslink::after { content: " \2193"; }
-    .phone {
-      justify-self: center; width: 100%; max-width: 330px; aspect-ratio: 780 / 1691;
-      border-radius: 34px; border: 6px solid var(--mustard); overflow: hidden; background: #000;
-      box-shadow: 0 24px 60px rgba(0,0,0,.35);
-    }
-    .phone img { width: 100%; height: 100%; object-fit: cover; }
+    .hero .print { justify-self: center; width: 100%; max-width: 336px; }
+    .hero .print img { width: 100%; aspect-ratio: 780 / 1560; object-fit: cover; }
 
-    /* How it plays: a paper sheet */
-    .how {
-      position: relative; color: var(--ink); padding: 64px 0;
-      background: var(--paper) url("img/grain.png") repeat; background-size: 128px;
-      border-radius: 26px 26px 0 0;
-    }
-    .how .kicker { color: var(--rust); text-align: center; }
-    .how h2 { font-size: clamp(1.8rem, 3.8vw, 2.5rem); margin: 0 0 8px; text-align: center; color: var(--ink); line-height: 1.15; }
-    .how .rule { height: 1.5px; background: var(--ink); max-width: 120px; margin: 18px auto 36px; }
+    /* How it plays */
+    .how { padding: 56px 0 0; }
+    .how h2, .gallery h2 { font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.1; margin: 6px 0 30px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .step {
-      position: relative; background: var(--card); border-radius: 14px; padding: 26px 24px 24px;
-      box-shadow: 0 1px 0 rgba(29,53,39,.12), 0 2px 6px rgba(29,53,39,.08);
-    }
-    .step .icon {
-      display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
-      background: var(--mustard); margin-bottom: 16px;
-    }
+    .step { padding: 24px 24px 26px; }
+    .step .icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--mustard); margin-bottom: 18px; }
     .step .icon img { width: 32px; height: 32px; }
-    .step .kicker { text-align: left; margin-bottom: 4px; }
-    .step h3 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.2; color: var(--ink); }
-    .step p { margin: 0; color: var(--ink2); padding-top: 10px; border-top: 1px solid var(--rule); }
-    .native { text-align: center; margin: 36px auto 0; max-width: 46ch; color: var(--ink2); font-weight: 700; }
+    .step h3 { margin: 4px 0 10px; font-size: 1.45rem; line-height: 1.12; }
+    .step p:last-child { margin: 0; color: var(--ink2); padding-top: 12px; border-top: 1px solid var(--edge); }
+    .native { margin: 28px 0 0; font-weight: 700; }
 
-    /* Gallery: polaroids */
-    .gallery { padding: 64px 0 56px; }
-    .gallery .kicker { color: var(--mustard); text-align: center; }
-    .gallery h2 { font-size: clamp(1.8rem, 3.8vw, 2.5rem); margin: 0 0 32px; text-align: center; color: var(--card); line-height: 1.15; }
-    .polaroids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; max-width: 900px; margin: 0 auto; }
-    .polaroid {
-      background: var(--polaroid); padding: 12px 12px 0; border-radius: 4px; margin: 0;
-      box-shadow: 0 14px 30px rgba(0,0,0,.3);
-    }
-    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
+    /* Photos */
+    .gallery { padding: 72px 0 0; }
+    .polaroids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .polaroid { margin: 0; padding: 12px 12px 0; }
+    .polaroid:nth-child(odd) { transform: rotate(-1.6deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.3deg); }
     .polaroid img { aspect-ratio: 1; width: 100%; object-fit: cover; }
-    .polaroid figcaption { color: var(--rust); text-align: center; padding: 8px 4px 12px; font-family: "Naturalist", cursive; font-size: 1.45rem; line-height: 1.1; }
-    .swipe { display: none; text-align: center; font-size: 0.9rem; opacity: .75; margin: 4px 0 0; }
+    .polaroid figcaption { color: var(--rust-deep); text-align: center; padding: 10px 2px 14px; font-family: "Naturalist", cursive; font-size: 1.4rem; line-height: 1.1; }
+    .swipe { display: none; text-align: center; font-size: .9rem; margin: 4px 0 0; }
 
-    /* Scenery strip */
-    .strip { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; }
-
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     /* Mailing list */
-    .letters { padding: 8px 0 64px; }
-    .letter {
-      max-width: 640px; margin: 0 auto; color: var(--ink); text-align: center;
-      background: var(--paper) url("img/grain.png") repeat; background-size: 128px;
-      border-radius: 18px; padding: 40px 36px 32px; box-shadow: 0 14px 30px rgba(0,0,0,.3);
-    }
-    .letter .kicker { color: var(--rust); }
-    .letter h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin: 0 0 12px; line-height: 1.15; }
-    .letter .promise { text-wrap: balance; margin: 0 auto 24px; max-width: 40ch; color: var(--ink2); }
-    .signup { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
-    .signup input[type=email] {
-      flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink);
-      padding: 13px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card);
-    }
-    .signup input[type=email]:focus { outline: 3px solid var(--mustard); outline-offset: 1px; }
-    .signup button {
-      font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; white-space: nowrap;
-      padding: 13px 20px; border: 0; border-radius: 12px; background: var(--rust); color: var(--card);
-    }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .letters { padding: 84px 0 0; }
+    .letter { max-width: 680px; margin: 0 auto; text-align: center; padding: 42px 40px 32px; }
+    .letter h2 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin: 8px 0 12px; line-height: 1.1; }
+    .letter .promise { text-wrap: balance; margin: 0 auto 24px; max-width: 42ch; color: var(--ink2); }
+    .signup { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; }
+    .signup input[type=email] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink); caret-color: var(--rust); padding: 13px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--print); }
+    .signup input::placeholder { color: #5E6B5C; opacity: 1; }
+    .signup button { white-space: nowrap; background: var(--rust); font-family: "Hanken Grotesk", sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0; text-transform: none; }
     .signup button:hover { background: var(--ink); }
-    .optin { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; font-size: 0.95rem; color: var(--ink2); }
+    .optin { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; font-size: .95rem; color: var(--ink2); }
     .optin input { width: 20px; height: 20px; accent-color: var(--rust); }
-    .fine { text-wrap: balance; font-size: 0.82rem; color: var(--ink2); margin: 18px auto 0; max-width: 46ch; line-height: 1.45; }
-    .fine a { color: var(--ink); }
-    .chat { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-weight: 700; color: var(--ink); }
-    .chat a { color: var(--rust); }
-    @media (max-width: 560px) {
-      .letter { padding: 32px 20px 26px; }
-      .signup { flex-direction: column; }
-      .signup button { padding: 15px 20px; }
-    }
+    .fine { text-wrap: balance; font-size: .85rem; color: var(--ink2); margin: 18px auto 0; max-width: 46ch; line-height: 1.45; }
+    .chat { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--edge); font-weight: 700; }
+    .chat a { color: var(--rust-deep); }
+    .strip { margin: 84px 0 0; }
+    .strip div { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; }
 
     /* Footer */
-    footer { background: var(--night-deep); padding: 48px 0 56px; text-align: center; }
     .berry { width: 120px; margin: 0 auto 18px; }
-    .by { font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: .75; margin: 0 0 14px; }
+    .by { font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin: 0 0 14px; }
     .studio { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 28px; text-decoration: none; }
     .studio .mark { height: 52px; width: auto; }
     .studio .word { height: 30px; width: auto; }
-    @media (max-width: 420px) { .studio { gap: 10px; } .studio .mark { height: 44px; } .studio .word { height: 24px; } }
     .social { display: flex; justify-content: center; gap: 14px; margin: 0 0 24px; }
     .social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--card); }
     .social a:hover { background: var(--mustard); }
     .social svg { width: 24px; height: 24px; fill: var(--ink); }
     .contact { margin: 0 0 24px; }
     .contact a { text-decoration: none; border-bottom: 1px solid rgba(251,245,227,.5); }
-    .legal { font-size: 0.85rem; opacity: .7; margin: 0; }
+    .legal { font-size: .85rem; opacity: .8; margin: 0; }
 
-    @media (max-width: 860px) {
-      .hero { padding-top: 32px; }
-      .hero .wrap { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; padding-bottom: 56px; }
       .lede { margin-left: auto; margin-right: auto; }
       .platforms { justify-content: center; }
-      .steps { grid-template-columns: 1fr; }
-      .polaroids {
-        grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
-        overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 24px 24px; margin: 0 -24px;
-        -webkit-overflow-scrolling: touch; scrollbar-width: none;
-      }
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+      .polaroids { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62%, 280px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px var(--pad) 26px; margin: 0 calc(-1 * var(--pad)); scrollbar-width: none; }
       .polaroids::-webkit-scrollbar { display: none; }
       .polaroid { scroll-snap-align: center; }
       .swipe { display: block; }
     }
-    @media (max-width: 560px) {
-      body { font-size: 17px; }
-      .wrap { padding: 0 16px; }
-      .polaroids { padding: 12px 16px 24px; margin: 0 -16px; }
-      .hero { padding: 28px 0 48px; }
-      .how, .gallery { padding: 48px 0; }
-      .strip { height: 170px; }
+    @media (max-width: 700px) {
+      .lede { font-size: 1.12rem; }
+      .hero::before { top: -48px; opacity: .55; }
+      .how { padding-top: 44px; } .gallery { padding-top: 56px; } .letters { padding-top: 56px; } .strip { margin-top: 56px; }
+      .letter { padding: 32px 20px 26px; }
+      .strip div { height: 170px; }
     }
+    @media (max-width: 560px) { .signup { flex-direction: column; } .signup button { min-height: 52px; } }
+    @media (max-width: 420px) { .studio { gap: 10px; } .studio .mark { height: 44px; } .studio .word { height: 24px; } }
   </style>
 </head>
 <body>
-  <div class="wrap bar">
+  <div class="bar">
     <nav class="nav" aria-label="Site">
       <a class="home" href="./"><img src="img/logo_salal_line.png" width="825" height="232" alt="Salal home"></a>
       <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="news/">News</a></li></ul>
     </nav>
   </div>
+  <main class="sheet">
   <header class="hero">
-    <div class="wrap">
       <div>
         <h1>A quiet forest.<br>Curious visitors.</h1>
         <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
-        <p class="kicker">Coming soon to</p>
+        <p class="kick">Coming soon to</p>
         <ul class="platforms">
-          <li>iPhone</li>
-          <li>Android</li>
-          <li>Steam</li>
+          <li class="card">iPhone</li>
+          <li class="card">Android</li>
+          <li class="card">Steam</li>
         </ul>
         <a class="newslink" href="#news">Get launch news</a>
       </div>
-      <div class="phone"><img src="img/hero_thrush_deer.jpg" alt="A varied thrush on a branch and a black-tailed deer in the forest clearing"></div>
-    </div>
+      <div class="print"><img src="img/hero_thrush_deer.jpg" alt="A varied thrush on a branch and a black-tailed deer in the forest clearing"></div>
   </header>
+  <div class="rule"></div>
 
   <section class="how">
-    <div class="wrap">
-      <p class="kicker">Vol. I · Vancouver Island</p>
+    <div>
+      <p class="kick">Vol. I · Vancouver Island</p>
       <h2>How it plays</h2>
-      <div class="rule"></div>
       <div class="steps">
-        <div class="step">
+        <div class="step card">
           <div class="icon"><img src="img/icon_sprout.png" alt=""></div>
-          <p class="kicker">Step 1</p>
+          <p class="kick">Step 1</p>
           <h3>Set up the clearing</h3>
           <p>Fill the berry bush and place mossy logs, stones and wildflowers.</p>
         </div>
-        <div class="step">
+        <div class="step card">
           <div class="icon"><img src="img/icon_moon.png" alt=""></div>
-          <p class="kicker">Step 2</p>
+          <p class="kick">Step 2</p>
           <h3>Close the app</h3>
           <p>Animals visit while you're away, by day, in the rain and at night.</p>
         </div>
-        <div class="step">
+        <div class="step card">
           <div class="icon"><img src="img/icon_camera.png" alt=""></div>
-          <p class="kicker">Step 3</p>
+          <p class="kick">Step 3</p>
           <h3>Come back and document</h3>
           <p>Photograph your visitors, collect their gifts and fill your field guide.</p>
         </div>
@@ -268,29 +172,29 @@
   </section>
 
   <section class="gallery">
-    <div class="wrap">
-      <p class="kicker">Plates from the field guide</p>
+    <div>
+      <p class="kick">Plates from the field guide</p>
       <h2>Who's been visiting</h2>
       <div class="polaroids">
-        <figure class="polaroid"><img src="img/polaroid_thrush.jpg" alt="A varied thrush on a branch" loading="lazy"><figcaption>Varied Thrush</figcaption></figure>
-        <figure class="polaroid"><img src="img/polaroid_raccoon_moon.jpg" alt="A raccoon by moonlight" loading="lazy"><figcaption>Raccoon by moonlight</figcaption></figure>
-        <figure class="polaroid"><img src="img/polaroid_woodpecker.jpg" alt="A pileated woodpecker on a tree trunk" loading="lazy"><figcaption>Pileated Woodpecker</figcaption></figure>
-        <figure class="polaroid"><img src="img/polaroid_rain.jpg" alt="A black-tailed deer in the rain" loading="lazy"><figcaption>Deer in the rain</figcaption></figure>
+        <figure class="polaroid print"><img src="img/polaroid_thrush.jpg" alt="A varied thrush on a branch" loading="lazy"><figcaption>Varied Thrush</figcaption></figure>
+        <figure class="polaroid print"><img src="img/polaroid_raccoon_moon.jpg" alt="A raccoon by moonlight" loading="lazy"><figcaption>Raccoon by moonlight</figcaption></figure>
+        <figure class="polaroid print"><img src="img/polaroid_woodpecker.jpg" alt="A pileated woodpecker on a tree trunk" loading="lazy"><figcaption>Pileated Woodpecker</figcaption></figure>
+        <figure class="polaroid print"><img src="img/polaroid_rain.jpg" alt="A black-tailed deer in the rain" loading="lazy"><figcaption>Deer in the rain</figcaption></figure>
       </div>
       <p class="swipe">Swipe for more</p>
     </div>
   </section>
 
   <section class="letters" id="news">
-    <div class="wrap">
-      <div class="letter">
-        <p class="kicker">Letters from the clearing</p>
+    <div>
+      <div class="letter card">
+        <p class="kick">Letters from the clearing</p>
         <h2>Be first to play</h2>
         <p class="promise">Leave your email and we'll write when there's a chance to play Salal early, and when it comes out. Only real news, never spam.</p>
         <form class="signup" id="signup-form" action="https://app.kit.com/forms/10342352/subscriptions" method="post">
           <label for="email" class="sr">Email address</label>
           <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
-          <button type="submit">Keep me posted</button>
+          <button class="btn" type="submit">Keep me posted</button>
         </form>
         <label class="optin"><input type="checkbox" name="fields[playtest]" value="yes" form="signup-form"> I'd like to help test early versions</label>
         <p class="fine">We never share your address, and every letter has a one-tap unsubscribe. <a href="privacy.html">Privacy</a></p>
@@ -299,10 +203,11 @@
     </div>
   </section>
 
-  <div class="strip" role="img" aria-label="The forest floor by the creek"></div>
+  <div class="strip print"><div role="img" aria-label="The forest floor by the creek"></div></div>
+  </main>
 
   <footer>
-    <div class="wrap">
+    <div>
       <img class="berry" src="img/icon_salal.png" alt="A sprig of salal berries">
       <p class="by">A game by</p>
       <a class="studio" href="https://impostorsyndromeinteractive.com" aria-label="Impostor Syndrome">
