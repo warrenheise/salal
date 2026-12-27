@@ -48,7 +48,7 @@
     /* How it plays */
     .how { padding: 56px 0 0; }
     .how h2, .gallery h2 { font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.1; margin: 6px 0 30px; }
-    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    .head { display: flex; align-items: center; gap: 24px; margin-bottom: 26px; }
     .gallery .head h2 { margin-bottom: 0; }
     .head img { width: 150px; height: auto; flex: none; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -116,11 +116,12 @@
     @media (max-width: 700px) {
       .lede { font-size: 1.12rem; }
       .hero::before { top: -48px; opacity: .55; }
-      .how { padding-top: 44px; } .gallery { padding-top: 56px; } .letters { padding-top: 92px; } .head { gap: 12px; } .head img { width: 84px; } .letter .satchel { width: 90px; margin-top: -58px; }
+      .how { padding-top: 44px; } .gallery { padding-top: 56px; } .letters { padding-top: 92px; } .head { gap: 14px; } .head img { width: 84px; } .letter .satchel { width: 90px; margin-top: -58px; }
       .letter { padding: 32px 20px 26px; }
     }
     @media (max-width: 560px) { .signup { flex-direction: column; } .signup button { min-height: 52px; } }
     @media (max-width: 420px) { .studio { gap: 10px; } .studio .mark { height: 44px; } .studio .word { height: 24px; } }
+    @media (max-width: 374px) { .head { gap: 10px; } .head img { width: 62px; } .head .kick { font-size: 11.5px; letter-spacing: .06em; } .head h2 { font-size: 1.55rem; } }
   </style>
 </head>
 <body>
@@ -178,8 +179,8 @@
 
   <section class="gallery">
     <div>
-      <div class="head"><div><p class="kick">Plates from the field guide</p>
-      <h2>Who's been visiting</h2></div><img class="" src="img/journal/camera.webp" width="440" height="356" alt=""></div>
+      <div class="head"><img src="img/journal/camera.webp" width="440" height="356" alt=""><div><p class="kick">Plates from the field guide</p>
+      <h2>Who's been visiting</h2></div></div>
       <div class="polaroids">
         <figure class="polaroid print"><img src="img/polaroid_thrush.jpg" alt="A varied thrush on a branch" loading="lazy"><figcaption>Varied Thrush</figcaption></figure>
         <figure class="polaroid print"><img src="img/polaroid_raccoon_moon.jpg" alt="A raccoon by moonlight" loading="lazy"><figcaption>Raccoon by moonlight</figcaption></figure>
