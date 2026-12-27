@@ -41,12 +41,16 @@
     .newslink { display: inline-block; margin-top: 28px; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--rust); }
     .newslink:hover { color: var(--rust-deep); }
     .newslink::after { content: " \2193"; }
+    .hero .bird { position: absolute; left: calc((100% - 56px) * .575 - 178px); top: calc(50% - 6px); width: 184px; height: auto; }
     .hero .print { justify-self: center; width: 100%; max-width: 336px; }
     .hero .print img { width: 100%; aspect-ratio: 780 / 1560; object-fit: cover; }
 
     /* How it plays */
     .how { padding: 56px 0 0; }
     .how h2, .gallery h2 { font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.1; margin: 6px 0 30px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    .gallery .head h2 { margin-bottom: 0; }
+    .head img { width: 150px; height: auto; flex: none; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .step { padding: 24px 24px 26px; }
     .step .icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--mustard); margin-bottom: 18px; }
@@ -67,8 +71,9 @@
 
     /* Mailing list */
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .letters { padding: 84px 0 0; }
+    .letters { padding: 136px 0 0; }
     .letter { max-width: 680px; margin: 0 auto; text-align: center; padding: 42px 40px 32px; }
+    .letter .satchel { width: 168px; height: auto; margin: -104px auto 14px; }
     .letter h2 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin: 8px 0 12px; line-height: 1.1; }
     .letter .promise { text-wrap: balance; margin: 0 auto 24px; max-width: 42ch; color: var(--ink2); }
     .signup { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; }
@@ -81,8 +86,6 @@
     .fine { text-wrap: balance; font-size: .85rem; color: var(--ink2); margin: 18px auto 0; max-width: 46ch; line-height: 1.45; }
     .chat { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--edge); font-weight: 700; }
     .chat a { color: var(--rust-deep); }
-    .strip { margin: 84px 0 0; }
-    .strip div { height: 260px; background: url("img/strip_scenery.jpg") center / cover no-repeat; }
 
     /* Footer */
     .berry { width: 120px; margin: 0 auto 18px; }
@@ -98,8 +101,10 @@
     .contact a { text-decoration: none; border-bottom: 1px solid rgba(251,245,227,.5); }
     .legal { font-size: .85rem; opacity: .8; margin: 0; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1183px) { .hero .bird { width: 140px; left: calc((100% - 56px) * .575 - 124px); top: calc(50% + 10px); } }
+    @media (max-width: 1000px) {
       .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; padding-bottom: 56px; }
+      .hero .bird { position: static; width: 132px; margin: 0 auto 14px; }
       .lede { margin-left: auto; margin-right: auto; }
       .platforms { justify-content: center; }
       .steps { grid-template-columns: 1fr; gap: 16px; }
@@ -111,9 +116,8 @@
     @media (max-width: 700px) {
       .lede { font-size: 1.12rem; }
       .hero::before { top: -48px; opacity: .55; }
-      .how { padding-top: 44px; } .gallery { padding-top: 56px; } .letters { padding-top: 56px; } .strip { margin-top: 56px; }
+      .how { padding-top: 44px; } .gallery { padding-top: 56px; } .letters { padding-top: 116px; } .head { gap: 12px; } .head img { width: 84px; } .letter .satchel { width: 140px; margin-top: -82px; }
       .letter { padding: 32px 20px 26px; }
-      .strip div { height: 170px; }
     }
     @media (max-width: 560px) { .signup { flex-direction: column; } .signup button { min-height: 52px; } }
     @media (max-width: 420px) { .studio { gap: 10px; } .studio .mark { height: 44px; } .studio .word { height: 24px; } }
@@ -129,6 +133,7 @@
   <main class="sheet">
   <header class="hero">
       <div>
+        <img class="bird" src="img/journal/hummingbird.webp" width="392" height="342" alt="">
         <h1>A quiet forest.<br>Curious visitors.</h1>
         <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
         <p class="kick">Coming soon to</p>
@@ -173,8 +178,8 @@
 
   <section class="gallery">
     <div>
-      <p class="kick">Plates from the field guide</p>
-      <h2>Who's been visiting</h2>
+      <div class="head"><div><p class="kick">Plates from the field guide</p>
+      <h2>Who's been visiting</h2></div><img class="" src="img/journal/camera.webp" width="360" height="291" alt=""></div>
       <div class="polaroids">
         <figure class="polaroid print"><img src="img/polaroid_thrush.jpg" alt="A varied thrush on a branch" loading="lazy"><figcaption>Varied Thrush</figcaption></figure>
         <figure class="polaroid print"><img src="img/polaroid_raccoon_moon.jpg" alt="A raccoon by moonlight" loading="lazy"><figcaption>Raccoon by moonlight</figcaption></figure>
@@ -188,6 +193,7 @@
   <section class="letters" id="news">
     <div>
       <div class="letter card">
+        <img class="satchel" src="img/journal/satchel.webp" width="400" height="300" alt="">
         <p class="kick">Letters from the clearing</p>
         <h2>Be first to play</h2>
         <p class="promise">Leave your email and we'll write when there's a chance to play Salal early, and when it comes out. Only real news, never spam.</p>
@@ -203,7 +209,6 @@
     </div>
   </section>
 
-  <div class="strip print"><div role="img" aria-label="The forest floor by the creek"></div></div>
   </main>
 
   <footer>

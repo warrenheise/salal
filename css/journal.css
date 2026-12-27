@@ -3,7 +3,7 @@
 @font-face { font-family: "Naturalist"; src: url("../fonts/Naturalist-Regular.woff2") format("woff2"); font-display: swap; }
 :root {
   --paper: #D4BF94; --card: #FFF2D6; --print: #FFF8DE;
-  --ink: #1C3526; --ink2: #35493C; --rust: #A8432A; --rust-deep: #7D2D19; --mustard: #D99F2B; --edge: #BCA474;
+  --ink: #1C3526; --ink2: #35493C; --rust: #A8432A; --rust-deep: #742713; --mustard: #D99F2B; --edge: #BCA474;
   --night: #25453C; --night-deep: #1B352E; --logo: #F6F0AD;
   --sheet: 1120px; --pad: 72px;
   --lift: 0 2px 3px rgba(72,48,16,.16), 0 7px 16px rgba(72,48,16,.17);
@@ -34,7 +34,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: 
 
 /* The sheet. The picture has 32 px of shadow on each side and the torn edges in it */
 .sheet { position: relative; max-width: var(--sheet); margin: 0 auto; padding: 72px var(--pad) 96px; }
-.sheet::before { content: ""; position: absolute; z-index: -1; inset: -14px -32px -10px; padding: 60px 0 40px;
+.sheet::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -14px -32px -10px; padding: 60px 0 40px;
   background:
     url("../img/journal/paper_top.webp") top center / 1184px 60px no-repeat border-box,
     url("../img/journal/paper_bottom.webp") bottom center / 1184px 130px no-repeat border-box,
@@ -57,12 +57,13 @@ footer a:focus-visible { outline-color: var(--mustard); }
 @media (max-width: 700px) {
   :root { --pad: 20px; }
   body { font-size: 17px; }
-  .bar { padding: 14px 12px 14px; }
-  .nav { min-height: 56px; padding: 4px 20px 4px 8px; border-radius: 28px; }
+  .bar { padding: 10px 20px; }
+  /* no dark shape on a phone: logo and links sit on the green itself */
+  .nav { min-height: 48px; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+  .nav .home { padding: 7px 0; }
+  body::after { content: ""; position: fixed; inset: 0 0 auto; height: 150px; z-index: -2; background: linear-gradient(rgba(27,53,46,.88) 45%, rgba(27,53,46,0)); }
   .nav ul { gap: 22px; }
   .sheet { margin: 0; padding-top: 48px; padding-bottom: 72px; }
   .sheet::before { inset: -14px 0 -10px; background-size: 860px 60px, 860px 130px, 860px auto; }
   footer { margin-top: 40px; }
 }
-/* Margins B: plain forest green with the game's map lines */
-.green body::before { background: url("../img/journal/contour_green.webp") right -260px top -60px / 1015px auto no-repeat, url("../img/journal/contour_green.webp") left -330px bottom -80px / 1015px auto no-repeat, var(--night); }
