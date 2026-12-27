@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "title": "Visitors to the clearing",
+      "date": "2026-12-26",
+      "url": "https://salalgame.com/news/visitors-to-the-clearing.html",
+      "image": "https://salalgame.com/img/news/visitors_thrush.jpg",
+      "summary": "A few of the animals you can meet in Salal: Steller's jay, varied thrush, black-tailed deer, black bear and chestnut-backed chickadee."
+    },
+    {
+      "title": "Small life in the clearing",
+      "date": "2026-12-26",
+      "url": "https://salalgame.com/news/small-life-in-the-clearing.html",
+      "image": "https://salalgame.com/img/news/small_life_bees.jpg",
+      "summary": "Bees, wasps, a pair of butterflies, and crickets and frogs in the evening."
+    },
+    {
+      "title": "Hi, I'm Warren",
+      "date": "2026-12-26",
+      "url": "https://salalgame.com/news/hi-im-warren.html",
+      "image": "https://salalgame.com/img/news/warren.jpg",
+      "summary": "I'm a video game developer and Salal is my first solo project."
+    }
+  ]
+}
