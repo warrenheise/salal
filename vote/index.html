@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src https://salal-vote.warrenheise.workers.dev; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <title>Name that animal – Salal</title>
+  <meta name="description" content="Help name the animals of Salal. Suggest a first name, then vote for your favourite.">
+  <link rel="canonical" href="https://salalgame.com/vote/">
+  <meta name="theme-color" content="#1B352E">
+  <meta property="og:site_name" content="Salal">
+  <meta property="og:title" content="Name that animal">
+  <meta property="og:description" content="Help name the animals of Salal. Suggest a first name, then vote for your favourite.">
+  <meta property="og:image" content="https://salalgame.com/img/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/journal.css">
+  <style>
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.04; margin: calc(8.4px - .179em) 0 14px; }
+    footer { font-size: .85rem; padding: 32px 24px 40px; }
+    footer p { margin: 0 0 6px; opacity: .85; }
+    footer a { text-decoration: none; border-bottom: 1px solid rgba(251,245,227,.5); }
+    .vote { max-width: 640px; margin: 0 auto; padding: 36px 44px 40px; text-align: center; }
+    .vote .pic { width: 220px; height: 220px; display: block; margin: 0 auto 8px; }
+    .vote p { color: var(--ink2); margin: 0 auto 14px; max-width: 46ch; }
+    .vote .where { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 22px 0 8px; }
+    .choices { display: grid; gap: 14px; margin: 24px 0 10px; }
+    .choice { font: inherit; font-size: 1.35rem; font-weight: 800; color: var(--ink); background: var(--print); border: 2px solid var(--ink); border-radius: 14px; padding: 16px 20px; min-height: 64px; cursor: pointer; position: relative; overflow: hidden; text-align: left; }
+    .choice:hover:not(:disabled) { background: var(--mustard); }
+    .choice:disabled { cursor: default; }
+    .choice .fill { position: absolute; inset: 0 auto 0 0; background: rgba(217,159,43,.45); width: 0; transition: width .6s ease; }
+    .choice .n, .choice .pc { position: relative; }
+    .choice .pc { float: right; font-weight: 700; }
+    .choice.mine { border-width: 3px; border-color: var(--rust); }
+    .status { font-weight: 700; color: var(--rust-deep); min-height: 1.5em; }
+    .small { font-size: .85rem; }
+    @media (max-width: 700px) { .vote { padding: 26px 22px 30px; } .vote .pic { width: 180px; height: 180px; } }
+  </style>
+  <script src="vote.js" defer></script>
+</head>
+<body>
+  <div class="bar">
+    <nav class="nav" aria-label="Site">
+      <a class="home" href="../"><img src="../img/logo_salal_line.png" width="825" height="232" alt="Salal home"></a>
+      <ul><li><a href="../">Home</a></li><li><a href="../news/">News</a></li></ul>
+    </nav>
+  </div>
+  <main class="sheet">
+    <article class="card vote" id="vote" data-api="https://salal-vote.warrenheise.workers.dev" data-poll="owl-1">
+      <p class="kick">Name that animal</p>
+      <img class="pic" src="../img/vote/great_horned_owl.png" width="512" height="512" alt="A great horned owl">
+      <h1 id="title">Name the great horned owl</h1>
+      <div id="suggest">
+        <p>Suggest a first name in the comments on Instagram or in the Salal Discord.</p>
+        <div class="where">
+          <a class="btn" href="https://www.instagram.com/salalgame/">Instagram</a>
+          <a class="btn" href="https://discord.gg/8V5y5bBstp">Discord</a>
+        </div>
+        <p class="small">I'll pick three favourites, and the vote happens here.</p>
+      </div>
+      <div id="poll" hidden>
+        <p id="lead">Pick your favourite. One vote each.</p>
+        <div class="choices" id="choices"></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="small">Everyday first names, please. I choose the finalists and may leave any name out. The winner goes in the game, named by the Salal community. No sign-in, and nothing about you is stored.</p>
+    </article>
+  </main>
+  <footer>
+    <p>© 2026 Impostor Syndrome Interactive Inc. · Screenshots from the game in development.</p>
+    <p><a href="../privacy.html">Privacy</a> · <a href="mailto:info@salalgame.com">info@salalgame.com</a></p>
+  </footer>
+</body>
+</html>
