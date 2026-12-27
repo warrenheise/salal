@@ -69,8 +69,9 @@
 
     /* Top bar: same as on the News pages */
     .bar { max-width: 1040px; }
-    .nav { display: flex; align-items: flex-start; justify-content: space-between; padding: 12px 0; }
-    .nav ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; font-weight: 700; font-size: 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+    .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; }
+    .nav .home img { height: 52px; width: auto; }
     .nav li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
     .nav li a:hover { color: var(--mustard); }
     .nav li a[aria-current] { color: var(--mustard); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -78,7 +79,6 @@
     /* Hero */
     .hero { padding: 12px 0 64px; }
     .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    .logo { width: 240px; margin-bottom: 28px; }
     h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.08; margin: 0 0 18px; color: var(--mustard); }
     .lede { font-size: 1.15rem; margin: 0 0 28px; max-width: 34ch; }
     .hero .kicker { color: var(--mustard); }
@@ -190,8 +190,8 @@
     .legal { font-size: 0.85rem; opacity: .7; margin: 0; }
 
     @media (max-width: 860px) {
+      .hero { padding-top: 32px; }
       .hero .wrap { grid-template-columns: 1fr; gap: 36px; text-align: center; }
-      .logo { margin: 0 auto 24px; width: 200px; }
       .lede { margin-left: auto; margin-right: auto; }
       .platforms { justify-content: center; }
       .steps { grid-template-columns: 1fr; }
@@ -208,7 +208,7 @@
       body { font-size: 17px; }
       .wrap { padding: 0 16px; }
       .polaroids { padding: 12px 16px 24px; margin: 0 -16px; }
-      .hero { padding: 0 0 48px; }
+      .hero { padding: 28px 0 48px; }
       .how, .gallery { padding: 48px 0; }
       .strip { height: 170px; }
     }
@@ -217,13 +217,13 @@
 <body>
   <div class="wrap bar">
     <nav class="nav" aria-label="Site">
+      <a class="home" href="./"><img src="img/logo_salal_line.png" width="899" height="296" alt="Salal home"></a>
       <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="news/">News</a></li></ul>
     </nav>
   </div>
   <header class="hero">
     <div class="wrap">
       <div>
-        <img class="logo" src="img/logo_salal_paper.png" alt="Salal">
         <h1>A quiet forest.<br>Curious visitors.</h1>
         <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
         <p class="kicker">Coming soon to</p>
