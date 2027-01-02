@@ -5,7 +5,7 @@
   --paper: #D4BF94; --card: #FFF2D6; --print: #FFF8DE;
   --ink: #1C3526; --ink2: #35493C; --rust: #A8432A; --rust-deep: #742713; --mustard: #D99F2B; --edge: #BCA474;
   --night: #25453C; --night-deep: #1B352E; --logo: #F6F0AD;
-  --sheet: 1120px; --pad: 72px;
+  --radius: 18px; --sheet: 1120px; --pad: 72px;
   --lift: 0 2px 3px rgba(72,48,16,.16), 0 7px 16px rgba(72,48,16,.17);
 }
 * { box-sizing: border-box; }
@@ -68,14 +68,18 @@ footer a:focus-visible { outline-color: var(--mustard); }
   footer { margin-top: 40px; }
 }
 
-/* The game's torn card on the cards that hold words: straight sides, ragged bottom (photos keep straight edges) */
-.step.card, .letter.card, article.card, a.card.small, section.card.group {
-  background: none; box-shadow: none; border-radius: 0; border-style: solid; border-color: transparent; border-width: 0;
-  border-image: url("../img/journal/card_torn.webp?2") 28 28 56 28 fill / 14px 14px 28px 14px / 6px round;
+/* The game's torn card on the cards that hold words: straight sides, ragged bottom, four different tears */
+.step.card, .letter.card, article.card, section.card.group {
+  background: none; box-shadow: none; border-style: solid; border-color: transparent; border-width: 0;
+  border-image: url("../img/journal/card_torn_1.webp") 48 48 56 48 fill / 24px 24px 28px 24px / 6px round;
 }
-/* full-width pictures sit inside the torn edge */
-.card.post > .hero:not(.sq), .card.feature > .im { border-radius: 6px; }
+.step.card:nth-child(2), .faq .group:nth-of-type(4n+2), article.card.post { border-image-source: url("../img/journal/card_torn_2.webp"); }
+.step.card:nth-child(3), .faq .group:nth-of-type(4n+3) { border-image-source: url("../img/journal/card_torn_3.webp"); }
+.letter.card, .faq .group:nth-of-type(4n) { border-image-source: url("../img/journal/card_torn_4.webp"); }
+/* full-width pictures sit inside the card */
 .card.post > .hero:not(.sq) { width: calc(100% - 24px); margin: 12px 12px 0; }
 .card.feature { padding: 12px; }
 .card.post { display: flow-root; }
-a.card.small { padding-bottom: 26px; }
+
+/* One corner radius for every rounded corner (circles stay circles) */
+.nav, .card, .print, .btn, .platforms li, .signup, .signup input[type=email], .choice, .jump a, .post .hero, .card.feature > .im, .small img { border-radius: var(--radius) !important; }
