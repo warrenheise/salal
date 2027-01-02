@@ -118,8 +118,8 @@ h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem) !important; }
 
 /* News: Warren's introduction leads; on a computer the three older posts stand side by side */
 /* the whole face: this picture is a portrait, so its frame is taller than the other stories' */
-.feature .im[src$="warren.jpg"] { object-position: center 40%; }
-@media (max-width: 860px) { .feature .im[src$="warren.jpg"] { aspect-ratio: 6 / 5 !important; } }
+.feature .im[src*="warren.jpg"] { object-position: center 40%; }
+@media (max-width: 860px) { .feature .im[src*="warren.jpg"] { aspect-ratio: 6 / 5 !important; } }
 @media (min-width: 861px) { .card.feature > .im { height: 420px; } }
 @media (min-width: 861px) {
   a.card.small { flex-direction: column; align-items: stretch; gap: 10px; }
