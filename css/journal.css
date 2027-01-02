@@ -69,13 +69,14 @@ footer a:focus-visible { outline-color: var(--mustard); }
 }
 
 /* The game's torn card on the cards that hold words: straight sides, ragged bottom, four different tears */
-.step.card, .letter.card, article.card, section.card.group {
+.step.card, .letter.card, article.card, section.card.group, a.card.small {
   background: none; box-shadow: none; border-style: solid; border-color: transparent; border-width: 0;
   border-image: url("../img/journal/card_torn_1.webp?2") 48 48 56 48 fill / 24px 24px 28px 24px / 6px round;
 }
 .step.card:nth-child(2), .faq .group:nth-of-type(4n+2), article.card.post { border-image-source: url("../img/journal/card_torn_2.webp?2"); }
 .step.card:nth-child(3), .faq .group:nth-of-type(4n+3) { border-image-source: url("../img/journal/card_torn_3.webp?2"); }
 .letter.card, .faq .group:nth-of-type(4n) { border-image-source: url("../img/journal/card_torn_4.webp?2"); }
+a.card.small { border-image-source: url("../img/journal/card_torn_5.webp"); }
 /* full-width pictures sit inside the card */
 .card.post > .hero:not(.sq) { width: calc(100% - 16px); margin: 8px 8px 0; }
 .card.feature { padding: 8px; }
