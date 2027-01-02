@@ -11,13 +11,13 @@
   <meta property="og:site_name" content="Salal">
   <meta property="og:title" content="News">
   <meta property="og:description" content="News from Salal, a cozy wildlife game set in Vancouver Island&#x27;s rainforest.">
-  <meta property="og:image" content="https://salalgame.com/img/news/music_rain.jpg">
+  <meta property="og:image" content="https://salalgame.com/img/news/warren.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/journal.css?v=4">
+  <link rel="stylesheet" href="../css/journal.css?v=5">
   <style>
     h1 { font-size: clamp(2.3rem, 5vw, 3.3rem); line-height: 1.04; margin: 0 0 calc(8.2px - .1625em); }
     .signup { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin: 40px 0 0; border: 2px dashed var(--ink2); border-radius: 14px; padding: 24px 28px; }
@@ -32,7 +32,7 @@
     .head img { width: 134px; height: auto; flex: none; }
     @media (max-width: 700px) { .head { gap: 16px; margin: 0 0 18px; } .head img { width: 82px; } }
     @media (max-width: 374px) { .head { gap: 12px; } .head img { width: 66px; } }
-    .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; overflow: hidden; }
     .feature .im { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
     .feature .t { padding: 32px 36px; }
@@ -41,7 +41,6 @@
     .small { display: flex; gap: 20px; align-items: center; padding: 14px; text-decoration: none; }
     .small img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; flex: none; }
     .small b { display: block; font-family: "Wild Pines Park", Georgia, serif; font-weight: 400; letter-spacing: .02em; font-size: 1.25rem; line-height: 1.15; margin-top: 4px; }
-    .small:last-child:nth-child(even) { grid-column: 1 / -1; }
     .small span { font-size: .9rem; color: var(--ink2); }
     .small:hover b { color: var(--rust-deep); }
     @media (max-width: 860px) { .posts { grid-template-columns: 1fr; gap: 16px; } .feature { grid-template-columns: 1fr; } .feature .im { height: auto; min-height: 0; aspect-ratio: 7 / 4; } .feature .t { padding: 22px 22px 26px; } .small img { width: 92px; height: 92px; } }
@@ -60,17 +59,17 @@
     <p class="script">From the clearing</p></div></div>
     <div class="posts">
     <article class="card feature">
-      <img class="im" src="../img/news/music_rain.jpg" alt="A Steller&#x27;s jay on a branch in the rain">
+      <img class="im" src="../img/news/warren.jpg" alt="Warren on a hike">
       <div class="t">
         <p class="kick"><time datetime="2026-12-26">Dec 26, 2026</time></p>
-        <h2>Music by Nate Schmold</h2>
-        <p class="s">The music in Salal is by Nate Schmold, a longtime friend and colleague.</p>
-        <a class="btn" href="music-by-nate-schmold.html">Read</a>
+        <h2>Hi, I&rsquo;m Warren</h2>
+        <p class="s">I&#x27;m a video game developer and Salal is my first solo project.</p>
+        <a class="btn" href="hi-im-warren.html">Read</a>
       </div>
     </article>
+    <a class="card small" href="music-by-nate-schmold.html"><img src="../img/news/music_rain.jpg" alt=""><div><span>Dec 26, 2026</span><b>Music by Nate Schmold</b></div></a>
     <a class="card small" href="visitors-to-the-clearing.html"><img src="../img/news/visitors_thrush.jpg" alt=""><div><span>Dec 26, 2026</span><b>Visitors to the clearing</b></div></a>
     <a class="card small" href="small-life-in-the-clearing.html"><img src="../img/news/small_life_bees.jpg" alt=""><div><span>Dec 26, 2026</span><b>Small life in the clearing</b></div></a>
-    <a class="card small" href="hi-im-warren.html"><img src="../img/news/warren.jpg" alt=""><div><span>Dec 26, 2026</span><b>Hi, I&rsquo;m Warren</b></div></a>
     </div>
     <section class="signup">
       <div><h2>Get this in your inbox</h2>

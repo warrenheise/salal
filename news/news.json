@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "title": "Hi, I'm Warren",
+      "date": "2026-12-26",
+      "url": "https://salalgame.com/news/hi-im-warren.html",
+      "image": "https://salalgame.com/img/news/warren.jpg",
+      "summary": "I'm a video game developer and Salal is my first solo project."
+    },
+    {
       "title": "Music by Nate Schmold",
       "date": "2026-12-26",
       "url": "https://salalgame.com/news/music-by-nate-schmold.html",
@@ -20,13 +27,6 @@
       "url": "https://salalgame.com/news/small-life-in-the-clearing.html",
       "image": "https://salalgame.com/img/news/small_life_bees.jpg",
       "summary": "Bees, wasps and butterflies in the clearing, with crickets and frogs in the evening."
-    },
-    {
-      "title": "Hi, I'm Warren",
-      "date": "2026-12-26",
-      "url": "https://salalgame.com/news/hi-im-warren.html",
-      "image": "https://salalgame.com/img/news/warren.jpg",
-      "summary": "I'm a video game developer and Salal is my first solo project."
     }
   ]
 }

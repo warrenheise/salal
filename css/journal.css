@@ -116,3 +116,12 @@ h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem) !important; }
 .swipe::before { margin-right: 12px; transform: scaleX(-1); }
 .swipe::after { margin-left: 12px; }
 
+/* News: Warren's introduction leads; on a computer the three older posts stand side by side */
+.feature .im[src$="warren.jpg"] { object-position: center 30%; }
+@media (min-width: 861px) { .card.feature > .im { height: 380px; } }
+@media (min-width: 861px) {
+  a.card.small { flex-direction: column; align-items: stretch; gap: 10px; }
+  .card.small img { width: 100%; height: auto; aspect-ratio: 7 / 4; }
+  .card.small div { padding: 0 6px 6px; }
+}
+
