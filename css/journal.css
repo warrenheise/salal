@@ -43,7 +43,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: 
   .sheet { margin: 0 24px; }
   .sheet::before { background-size: calc(100% + 0px) 60px, calc(100% + 0px) 130px, 100% auto; } }
 
-.rule { height: 6px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.rule { height: 6px; background: url("../img/journal/ink_line.svg") center / 100% 100% no-repeat; }
 .kick { font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rust-deep); margin: 0; }
 .script { font-family: "Naturalist", cursive; color: var(--rust-deep); font-size: 1.75rem; line-height: 1.1; margin: 0; }
 .card { background: var(--card) url("../img/journal/card.webp"); color: var(--ink); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(188,164,116,.35), inset 0 0 16px rgba(188,164,116,.32), var(--lift); }
@@ -78,16 +78,19 @@ footer a:focus-visible { outline-color: var(--mustard); }
 .letter.card, .faq .group:nth-of-type(4n) { border-image-source: url("../img/journal/card_torn_4.webp?2"); }
 a.card.small { border-image-source: url("../img/journal/card_torn_5.webp"); }
 /* full-width pictures sit inside the card */
-.card.post > .hero:not(.sq) { width: calc(100% - 16px); margin: 8px 8px 0; }
-.card.feature { padding: 8px; }
-a.card.small { padding: 8px; }
+/* news pictures sit in a 12px frame, as the Polaroids and the tall picture do */
+.card.post > .hero:not(.sq) { width: calc(100% - 24px); margin: 12px 12px 0; }
+.card.feature { padding: 12px; }
+a.card.small { padding: 12px; }
+.card.small img { width: 104px; height: 104px; }
+@media (max-width: 860px) { .card.small img { width: 84px; height: 84px; } }
 .card.post { display: flow-root; }
 
 /* Slightly rounded corners. A picture inside a frame takes the frame's radius less the gap, so the two curves run side by side
    (circles stay circles) */
 .card, .signup { border-radius: var(--radius) !important; }
 .nav, .btn, .platforms li, .signup input[type=email], .choice, .jump a { border-radius: var(--radius-small) !important; }
-.card.feature > .im, .card.post > .hero:not(.sq), .card.small img { border-radius: 6px !important; }
+.card.feature > .im, .card.post > .hero:not(.sq), .card.small img { border-radius: 4px !important; }
 .print, .post .hero.sq { border-radius: 6px !important; }
 .print img { border-radius: 2px; }
 
@@ -99,3 +102,9 @@ h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem) !important; }
 .signup h2, .post h2, .page h2 { font-size: 1.3rem !important; }
 .small b { font-size: 1.08rem !important; }
 @media (max-width: 374px) { .head h2 { font-size: 1.35rem !important; } }
+
+/* Light dividing lines: the game's row of small dots */
+.step p:last-child, .chat, .qa {
+  border-top: 0 !important;
+  background-image: radial-gradient(circle, #AC9270 0 1.1px, transparent 1.6px); background-size: 8px 4px; background-position: left top; background-repeat: repeat-x;
+}
