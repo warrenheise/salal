@@ -67,3 +67,14 @@ footer a:focus-visible { outline-color: var(--mustard); }
   .sheet::before { inset: -14px 0 -10px; background-size: 860px 60px, 860px 130px, 860px auto; }
   footer { margin-top: 40px; }
 }
+
+/* Ragged, torn-paper edges on the cards that hold words (photos keep straight edges) */
+.step.card, .letter.card, article.card, a.card.small, section.card.group {
+  background: none; box-shadow: none; border-radius: 0; border-style: solid; border-color: transparent; border-width: 0;
+  border-image: url("../img/journal/card_torn.webp") 64 fill / 32px / 8px round;
+}
+/* full-width pictures sit inside the torn edge */
+.card.post > .hero:not(.sq), .card.feature > .im { border-radius: 6px; }
+.card.post > .hero:not(.sq) { width: calc(100% - 24px); margin: 12px 12px 0; }
+.card.feature { padding: 12px; }
+.card.post { display: flow-root; }
