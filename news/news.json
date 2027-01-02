@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "title": "Why I made Salal",
+      "date": "2027-01-01",
+      "url": "https://salalgame.com/news/why-i-made-salal.html",
+      "image": "https://salalgame.com/img/news/why_i_made_salal.jpg",
+      "summary": "Why I wanted to make a game about the things I care about, and how AI helped."
+    },
+    {
       "title": "Music by Nate Schmold",
       "date": "2026-12-26",
       "url": "https://salalgame.com/news/music-by-nate-schmold.html",
