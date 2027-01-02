@@ -41,7 +41,10 @@
     .newslink { display: inline-block; margin-top: 28px; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--rust); }
     .newslink:hover { color: var(--rust-deep); }
     .newslink::after { content: " \2193"; }
-    .hero .bird { position: absolute; left: calc((100% - 56px) * .575 - 178px); top: calc(50% - 6px); width: 184px; height: auto; }
+    .hero .bird { position: absolute; left: calc((100% - 56px) * .575 - 178px); top: calc(50% - 12px); width: 200px; height: auto; }
+    .hero .fly { display: contents; }
+    @media (prefers-reduced-motion: no-preference) { .hero .bird { animation: hover 3.2s ease-in-out infinite; } }
+    @keyframes hover { 50% { translate: 0 -7px; } }
     .hero .print { justify-self: center; width: 100%; max-width: 336px; }
     .hero .print img { width: 100%; aspect-ratio: 780 / 1560; object-fit: cover; }
 
@@ -100,10 +103,10 @@
     .legal { font-size: .85rem; opacity: .8; margin: 0; }
     .funding { margin: 0 0 8px; text-wrap: balance; }
 
-    @media (max-width: 1183px) { .hero .bird { width: 140px; left: calc((100% - 56px) * .575 - 124px); top: calc(50% + 10px); } }
+    @media (max-width: 1183px) { .hero .bird { width: 152px; left: calc((100% - 56px) * .575 - 124px); top: calc(50% + 5px); } }
     @media (max-width: 1000px) {
       .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; padding-bottom: 56px; }
-      .hero .bird { position: static; width: 132px; margin: 0 auto 14px; }
+      .hero .bird { position: static; width: 143px; margin: 0 auto 14px; }
       .lede { margin-left: auto; margin-right: auto; }
       .platforms { justify-content: center; }
       .steps { grid-template-columns: 1fr; gap: 16px; }
@@ -133,7 +136,7 @@
   <main class="sheet">
   <header class="hero">
       <div>
-        <img class="bird" src="img/journal/hummingbird.webp" width="392" height="342" alt="">
+        <picture class="fly"><source srcset="img/journal/hummingbird_still.webp" media="(prefers-reduced-motion: reduce)"><img class="bird" src="img/journal/hummingbird_fly.webp" width="425" height="355" alt=""></picture>
         <h1>A quiet forest.<br>Curious visitors.</h1>
         <p class="lede">A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island.</p>
         <p class="kick">Coming soon to</p>
