@@ -108,3 +108,11 @@ h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem) !important; }
   border-top: 0 !important;
   background-image: radial-gradient(circle, #AC9270 0 1.1px, transparent 1.6px); background-size: 8px 4px; background-position: left top; background-repeat: repeat-x;
 }
+
+/* Links that were underlined with a straight rule get the hand-drawn one */
+.newslink, .back { border-bottom: 0 !important; padding-bottom: 7px; background: url("../img/journal/ink_line_rust.svg") left bottom / 340px 5px no-repeat; }
+/* hand-drawn arrows either side of "Swipe for more" */
+.swipe::before, .swipe::after { content: ""; display: inline-block; width: 40px; height: 15px; vertical-align: -3px; background: url("../img/journal/ink_arrow.svg") center / contain no-repeat; }
+.swipe::before { margin-right: 12px; transform: scaleX(-1); }
+.swipe::after { margin-left: 12px; }
+
