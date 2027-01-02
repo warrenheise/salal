@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'none'; connect-src 'none'; base-uri 'self'; form-action https://app.kit.com; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'sha256-tDYc4p7VAAD6zWzVrBlFpn4yZgteCBrnRsoOMAhULcs='; connect-src 'none'; base-uri 'self'; form-action https://app.kit.com; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Salal – A Cozy Wildlife Game</title>
   <meta name="description" content="A cozy game about discovering and documenting wildlife in the old-growth rainforest of Vancouver Island. Coming to iPhone, Android and Steam.">
@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/journal.css?v=7">
+  <script>try{if(!sessionStorage.getItem('flew')){sessionStorage.setItem('flew','1');document.documentElement.classList.add('flyin')}}catch(e){}</script>
   <style>
     /* Hero */
     .hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-bottom: 72px; }
@@ -45,6 +46,13 @@
     .hero .fly { display: contents; }
     @media (prefers-reduced-motion: no-preference) { .hero .bird { animation: hover 3.2s ease-in-out infinite; } }
     @keyframes hover { 50% { translate: 0 -7px; } }
+    @media (prefers-reduced-motion: no-preference) { .flyin .hero .bird { z-index: 3; animation: hover 3.2s ease-in-out infinite, flyin 1.5s .4s both; } }
+    @keyframes flyin {
+      0% { transform: translate(100vw, -60px) rotate(-10deg); animation-timing-function: cubic-bezier(.3, .6, .35, 1); }
+      68% { transform: translate(-16px, 5px) rotate(4deg); animation-timing-function: ease-in-out; }
+      86% { transform: translate(5px, -2px) rotate(-1deg); animation-timing-function: ease-in-out; }
+      100% { transform: none; }
+    }
     .hero .print { justify-self: center; width: 100%; max-width: 336px; }
     .hero .print img { width: 100%; aspect-ratio: 780 / 1560; object-fit: cover; }
 
